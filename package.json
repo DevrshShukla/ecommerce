@@ -1,0 +1,15 @@
+{
+  "name": "fullstack-internship",
+  "private": true,
+  "scripts": {
+    "students": "node student-management/server.js",
+    "expenses": "node expense-tracker/server.js",
+    "shop": "node ecommerce/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.4.7"
+  }
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">MS</div>
+        <div>
+          <p class="eyebrow">Storefront</p>
+          <h1>Mini Shop</h1>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="stats-row" aria-label="Store summary">
+          <div class="stat-pill">
+            <span class="stat-label">Products</span>
+            <strong id="stat-products" class="stat-value">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">In Cart</span>
+            <strong id="stat-cart" class="stat-value">0</strong>
+          </div>
+          <span id="role-badge" class="role-badge" hidden>Admin</span>
+        </div>
+
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <section id="auth-section" class="card auth-card" aria-labelledby="auth-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="auth-heading">Sign in or create an account</h2>
+          <p class="card-subtitle">Browse products freely, then sign in to place orders or manage the catalog as admin.</p>
+        </div>
+      </div>
+
+      <form id="auth-form" class="auth-grid" aria-labelledby="auth-heading">
+        <div class="field">
+          <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+          <span id="email-hint" class="hint">Format: you@example.com</span>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            aria-describedby="email-hint"
+            required
+            data-error="email-error"
+          >
+          <div id="email-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> Enter an email address in the format you@example.com.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+          <span id="password-hint" class="hint">At least 6 characters</span>
+          <div class="password-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Enter password"
+              autocomplete="current-password"
+              minlength="6"
+              enterkeyhint="done"
+              aria-describedby="password-hint"
+              required
+              data-error="password-error"
+            >
+            <button
+              id="toggle-password"
+              type="button"
+              class="btn btn-secondary btn-toggle"
+              aria-pressed="false"
+              aria-label="Show password"
+            >Show</button>
+          </div>
+          <div id="password-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> Enter a password of at least 6 characters.
+          </div>
+        </div>
+
+        <div class="auth-actions">
+          <button id="login-btn" type="submit" class="btn btn-primary">Sign in</button>
+          <button id="register-btn" type="button" class="btn btn-secondary">Register</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="admin" class="card admin-card" aria-labelledby="admin-heading" hidden>
+      <div class="card-header">
+        <div>
+          <h2 id="admin-heading">Admin Catalog Manager</h2>
+          <p class="card-subtitle">Add new products to the storefront.</p>
+        </div>
+        <span class="role-badge">Admin Mode</span>
+      </div>
+
+      <form id="product-form" class="admin-form" aria-labelledby="admin-heading">
+        <div class="field">
+          <label for="name">Product name <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="e.g. Wireless Keyboard"
+            required
+            data-error="product-name-error"
+          >
+          <div id="product-name-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> Enter a product name.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="price">Price <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="price"
+            name="price"
+            type="number"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            placeholder="e.g. 49"
+            required
+            data-error="product-price-error"
+          >
+          <div id="product-price-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> Enter a price of at least 1.
+          </div>
+        </div>
+
+        <div class="admin-submit">
+          <button id="add-product-btn" type="submit" class="btn btn-primary">Add product</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <main class="shop-workspace">
+      <div class="main-column">
+        <section class="card" aria-labelledby="products-heading">
+          <div class="directory-header">
+            <div>
+              <h2 id="products-heading">Products</h2>
+              <p id="products-meta" class="card-subtitle">Browse available items.</p>
+            </div>
+
+            <search class="filter-bar">
+              <label for="search-input" class="visually-hidden">Search products</label>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search products…"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+            </search>
+          </div>
+
+          <div id="products-empty" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">🛍️</div>
+            <h3 id="products-empty-title">No products yet</h3>
+            <p id="products-empty-desc">Sign in as admin to add products to the catalog.</p>
+          </div>
+
+          <div id="products" class="product-grid"></div>
+        </section>
+
+        <section class="card" aria-labelledby="orders-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="orders-heading">Orders</h2>
+              <p id="orders-meta" class="card-subtitle">Track placed and delivered orders.</p>
+            </div>
+          </div>
+
+          <div id="orders-guest" class="empty-state compact" hidden>
+            <p>Sign in above to view your order history and track deliveries.</p>
+          </div>
+
+          <div id="orders-empty" class="empty-state compact" hidden>
+            <p>No orders placed yet. Add items to your cart and place an order.</p>
+          </div>
+
+          <div id="orders" class="orders-list"></div>
+        </section>
+      </div>
+
+      <aside class="card cart-card" aria-labelledby="cart-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="cart-heading">Shopping Cart</h2>
+            <p id="cart-meta" class="card-subtitle">0 items selected</p>
+          </div>
+        </div>
+
+        <div id="cart" class="cart-list"></div>
+
+        <div id="cart-footer" class="cart-footer" hidden>
+          <div class="cart-total-row">
+            <span>Subtotal</span>
+            <strong id="cart-total" class="cart-total-value">0</strong>
+          </div>
+          <button id="order-btn" type="button" class="btn btn-primary btn-full">Place order</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="edit-price-dialog" aria-labelledby="edit-price-title" closedby="closerequest">
+    <form id="edit-price-form" class="dialog-content">
+      <h1 id="edit-price-title">Update product price</h1>
+      <p id="edit-price-desc" class="dialog-desc">Enter the new price.</p>
+
+      <div class="field">
+        <label for="edit-price-input">New price <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="edit-price-input"
+          name="price"
+          type="number"
+          min="1"
+          step="1"
+          inputmode="numeric"
+          required
+          autofocus
+          data-error="edit-price-error"
+        >
+        <div id="edit-price-error" class="error-msg">
+          <span role="img" aria-label="Error">❌</span> Enter a price of at least 1.
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="cancel-price-btn" type="button" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save price</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-dialog-title" closedby="closerequest">
+    <div class="dialog-content">
+      <div class="dialog-icon" aria-hidden="true">⚠️</div>
+      <h1 id="delete-dialog-title">Delete product?</h1>
+      <p id="delete-dialog-desc" class="dialog-desc">This product will be removed from the catalog.</p>
+      <form method="dialog" class="dialog-actions">
+        <button value="cancel" autofocus class="btn btn-secondary">Cancel</button>
+        <button value="delete" class="btn btn-danger">Delete product</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="common.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
