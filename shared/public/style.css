@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; max-width: 800px; margin: auto; padding: 16px; background: #f5f7fb; color: #172033; }
+input, select, button { font: inherit; padding: 8px; margin: 4px 0; }
+button { background: #2447b3; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.row { background: #fff; padding: 10px; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }

@@ -1,10 +1,10 @@
 {
-  "name": "fullstack-internship",
+  "name": "ecommerce",
   "private": true,
+  "main": "server.js",
   "scripts": {
-    "students": "node student-management/server.js",
-    "expenses": "node expense-tracker/server.js",
-    "shop": "node ecommerce/server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
   "dependencies": {
     "express": "^4.21.2",
